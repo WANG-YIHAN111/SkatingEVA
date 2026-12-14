@@ -5,6 +5,13 @@ This repository contains the evaluation protocol, labels, splits, and saved pred
 > **SkatingEVA: What Can Automatic Evaluation Distinguish in Figure-Skating Jumps? A Judge-Referenced Analysis of Grade of Execution**
 > Yihan Wang, Ryota Tanaka, Keisuke Fujii (under review)
 
+![Overview of SkatingEVA](assets/overview.png)
+
+*Overview of SkatingEVA.*
+
+- **(a) Stage 1.** VIFSS pose embeddings and audio features train a BiGRU motion encoder and an LSTM music encoder with a symmetric InfoNCE loss.
+- **(b) Stage 2.** The encoders are fine-tuned with three heads: jump type, synchronization score, and GOE. The clip-level GOE predictions of an element are averaged into one element score. Like each held-out judge, this score is compared with the trimmed mean of the other eight judges.
+
 With these files you can reproduce every model number in the paper's main results (Tables 1 and 2) and its program-disjoint appendix table, and you can evaluate your own GOE predictions with the same protocol.
 
 ## Contents
