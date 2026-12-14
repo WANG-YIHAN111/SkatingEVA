@@ -2,7 +2,7 @@
 
 This repository contains the evaluation protocol, labels, splits, and saved predictions for the paper
 
-> **SkatingEVA: What Can Automatic Evaluation Distinguish in Figure-Skating Jumps? A Judge-Referenced Analysis of Grade of Execution**
+> **SkatingEVA: What Can Automatic Evaluation Distinguish in Figure-Skating Jumps? A Judge-Referenced Analysis of Grade of Execution**<br>
 > Yihan Wang, Ryota Tanaka, Keisuke Fujii (under review)
 
 ![Overview of SkatingEVA](assets/overview.png)
