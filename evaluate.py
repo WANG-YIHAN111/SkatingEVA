@@ -12,9 +12,9 @@ Prediction CSV columns: model, seed, clip_name, element_key, goe_pred
   are averaged (post-hoc averaging). Each validation element of each seed must be predicted.
 
 Reported per model, as mean +- SD over the seeds:
-  Against the nine-judge target y_e (Table 1 of the paper):
+  Against the nine-judge target y_e (Tables 2 and 4 of the paper):
     MSE9, Pearson r9, Spearman rho9
-  Judge-referenced (Table 2): for each judge j, the reference r_ej is the trimmed mean of the
+  Judge-referenced (Tables 3 and 4): for each judge j, the reference r_ej is the trimmed mean of the
   other eight judges' integer grades divided by the maximum grade; every metric is computed
   against r_ej and averaged over the nine judges:
     MSE_j       mean squared error against r_ej
