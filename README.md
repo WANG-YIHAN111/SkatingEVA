@@ -25,6 +25,7 @@ With these files you can reproduce every model number in the paper's main result
 | `predictions/skater_disjoint.csv` | Clip-level validation predictions on each skater-disjoint split for the 17 models in the paper: four SkatingEVA variants, MUSDL, CoRe, DanceMVP and its three-task variant, and nine DanceMVP ablations. |
 | `predictions/program_disjoint.csv` | Clip-level validation predictions on the program-disjoint splits for the eight main models. |
 | `evaluate.py` | Judge-referenced evaluation script. |
+| `tools/extract_music_features.py` | The extractor of the 549-dimensional music features (87 frames per clip) used in the paper; input is the MP4 of one annotated clip. |
 | `expected_output/` | Output of `evaluate.py` on the released predictions. |
 
 ## Target and judge-referenced protocol
@@ -79,6 +80,7 @@ This repository does not include:
 
 - **Broadcast videos.** We do not redistribute them.
 - **Pose embeddings.** These are the 36-dimensional VIFSS embeddings used as model input. The VIFSS encoder is described in <https://github.com/ryota-skating/VIFSS>.
+- **Music features.** They can be recomputed from the clip MP4s with `tools/extract_music_features.py`, which needs `librosa`, `moviepy` (1.x), and FFmpeg in addition to `requirements.txt`.
 
 ## Model names
 
