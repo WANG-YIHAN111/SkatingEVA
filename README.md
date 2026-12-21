@@ -20,6 +20,7 @@ With these files you can reproduce every model number in the paper's main result
 |---|---|
 | `data/elements.csv` | 1,072 judged jump elements (734 Singles, 338 two-jump Combos) of 188 skaters from 11 competition segments. For each element: its protocol identity (segment, starting number, element number, element code), the integer grades of all nine judges, the normalized target, a pseudonymous skater ID, and the starting number. |
 | `data/clips.csv` | The 1,410 jump clips that make up these elements, identified by the VPD video name and frame range, with their jump type and element key. |
+| `data/vifss_pose_embeddings.npz` | The 36-dimensional VIFSS pose embeddings used as model input, one float32 array of shape (frames, 36) per clip, keyed by `clip_name`. NaN marks a frame without a detection (one frame in total). The embeddings were computed with the initial version of the VIFSS encoder (<https://github.com/ryota-skating/VIFSS>). Their detector and 2D pose estimator differ from the VIFSS pipeline: Faster R-CNN (R50-FPN, COCO) and ViTPose-B (256x192, COCO), whereas VIFSS uses YOLOv8 and DWPose. |
 | `splits/skater_disjoint.json` | Five skater-disjoint splits (seeds 41–45), used for all main results. All programs of a skater are on the same side. |
 | `splits/program_disjoint.json` | Five program-disjoint splits (seeds 41–45), used in the appendix. |
 | `predictions/skater_disjoint.csv` | Clip-level validation predictions on each skater-disjoint split for the 17 models in the paper: four SkatingEVA variants, MUSDL, CoRe, DanceMVP and its three-task variant, and nine DanceMVP ablations. |
@@ -79,7 +80,6 @@ Skater IDs are pseudonymous. They identify the same skater across competitions, 
 This repository does not include:
 
 - **Broadcast videos.** We do not redistribute them.
-- **Pose embeddings.** These are the 36-dimensional VIFSS embeddings used as model input. The VIFSS encoder is described in <https://github.com/ryota-skating/VIFSS>.
 - **Music features.** They can be recomputed from the clip MP4s with `tools/extract_music_features.py`, which needs `librosa`, `moviepy` (1.x), and FFmpeg in addition to `requirements.txt`.
 
 ## Model names
